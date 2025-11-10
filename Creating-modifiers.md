@@ -3,7 +3,7 @@
 
 
 ## Steps
-File-wise, two files form a modifier. Its script (the module that defines how the module works), and its fancy icon! The icon is optional, in case of not finding a respective photo there's a default one. The icon goes in `images/ui/gammodMenu/icons`, and should have the name of the mod without the **Gammod** prefix, (more on that coming right up).
+File-wise, two files form a modifier. Its **script** (the module that defines how the module works), and its **fancy icon**! The icon is optional, in case of not finding a respective photo there's a default one. The icon goes in `images/ui/gammodMenu/icons`, and should have the name of the mod without the **Gammod** prefix, (more on that coming right up).
 
 Now, create an `.hxc` file and create a `Module` inside it. Call the **file**, the **class** and **feed the `super()`** function this string: **`GammodMod_{name}`**, replacing `{name}` with whatever **ID** you want to give the modifier.
 
