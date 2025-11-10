@@ -5,4 +5,4 @@
 
 There's also two variables called `leftHealthBarColorFinal` and `rightHealthBarColorFinal`, which contain the color that each bar side will tween to at the end of these effects, (in case you're changing the bar's default color and want to make it compatible, you can change these values to your liking).
 
-Both **Health Gain** and **Health Drain** contain a variable called `pulseColor`, (**Health Drain** having a second `pulseHardColor` variable), that contain the respective color the bar will change to when the effects of the mods are activated. This detail can also ruin some mods, so have it in mind. Access them via `ModuleHandler.getModule()`.
+Both **Health Gain** and **Health Drain** contain a variable called `pulseColor`, (**Health Drain** having a second `pulseHardColor` variable), that contain the respective color the bar will change to when the effects of the mods are activated. This detail can also ruin some mods, so have it in mind. Access them via `ModuleHandler.getModule()` to make them pulse to your desired color.
