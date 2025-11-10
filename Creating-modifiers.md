@@ -16,7 +16,7 @@ class GammodMod_DesiredName extends Module
 	{
 		super('GammodMod_DesiredName');
 
-		state = PlayState;
+		state = PlayState; // Scoping to "PlayState".
 	}
 }
 ```
