@@ -7,6 +7,20 @@ File-wise, two files form a modifier. Its script (the module that defines how th
 
 Now, create an `.hxc` file and create a `Module` inside it. Call the **file**, the **class** and **feed the `super()`** function this string: **`GammodMod_{name}`**, replacing `{name}` with whatever **ID** you want to give the modifier.
 
+It is also **highly recommended** to scope your `Module` into the `PlayState` state, so it only processes when you're playing.
+
+```haxe
+class GammodMod_DesiredName extends Module
+{
+	public function new()
+	{
+		super('GammodMod_DesiredName');
+
+		state = PlayState;
+	}
+}
+```
+
 ## Modifier parameters
 In order to work properly, a modifier needs a series of must-have variables to define its behavior (mainly to tell **Gammod** how to showcase it and treat it). These are the variables, their possible values and how they should be typed:
 
@@ -61,5 +75,45 @@ If `true`, the modifier will **not** show up in the **Gammod** menu, remaining u
 
 ***
 
-Obviously, any extra variables can be added too without any problems so you can code your modifiers properly. 
-It is also **highly recommended** to scope your `Module` into the `PlayState` state, so it only processes when you're playing.
+Obviously, any extra variables can be added too without any problems so you can code your modifiers properly.
+
+These are examples of modifiers that can perfectly be registered:
+
+```haxe
+class GammodMod_Apples extends Module
+{
+	var display_name: String = 'How Many Apples'; // Would turn into "HMA".
+	var type: String = 'IntRange'; // Types "default_value" into "Array<Int>".
+	var default_value: Array<Int> = [0, 1, 0, 10]; // Default value, step amount, minimum value, maximum value.
+	var value: Int;
+	var color: Int = 0xFFFF0000; // Red.
+	var hidden: Bool = true; // Will not show up in the Gammod menu.
+
+	public function new()
+	{
+		super('GammodMod_Apples');
+
+		value = default_value[0];
+		state = PlayState;
+	}
+}
+```
+```haxe
+class GammodMod_NoteSkin extends Module
+{
+	var display_name: String = 'Note Skin'; // Would turn into "NS".
+	var type: String = 'List'; // Types "default_value" into "Array<String>".
+	var default_value: Array<String> = ['Vanilla', 'HD', 'Circles']; // Default value, other selectable values...
+	var value: String;
+	var color: Int = 0xFF00FF00; // Green.
+	var hidden: Bool = false; // Does show up in the Gammod menu.
+
+	public function new()
+	{
+		super('GammodMod_NoteSkin');
+
+		value = default_value[0];
+		state = PlayState;
+	}
+}
+```
