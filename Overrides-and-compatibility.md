@@ -1,5 +1,5 @@
 ## Health bar
-**Gammod** adds two modifiers (**Health Gain** and **Health Drain**) that mess around with how the health bar looks. 
+**Gammod** adds two modifiers (**Health Gain** and **Health Drain**) that mess around a bit with how the health bar looks. 
 
 `GammodPlayModule.hxc` contains two `FlxSprite` called `leftHealthBarColor` and `rightHealthBarColor`, which are only used for tweening their `color` property. Since `FlxBar` individual colors can't be tweened (or I haven't found a way to do so), I just update the bar colors with the colors of the two `FlxSprite` every frame, which gives the effect of tweening the bar colors.
 
