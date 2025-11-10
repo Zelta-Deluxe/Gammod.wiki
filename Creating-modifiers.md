@@ -117,3 +117,6 @@ class GammodMod_NoteSkin extends Module
 	}
 }
 ```
+
+## What now?
+These are vanilla `Module`, which are constantly fed with callbacks that you can use at your own will to make your modifier work as you want! It is recommended that you use the `value` variable as your condition checker, so **Gammod** actually has a role in your modifier.
