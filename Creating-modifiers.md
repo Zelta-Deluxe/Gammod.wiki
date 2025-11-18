@@ -96,6 +96,12 @@ class GammodMod_Apples extends Module
 		value = default_value[0];
 		state = PlayState;
 	}
+
+	override public function onSongStart()
+	{
+		// Use "value" as you want! Numeric values are usually better used as multiplier or additives, not with conditionals.
+		trace('Do whatever you want with this value: ' + value);
+	}
 }
 ```
 ```haxe
@@ -114,6 +120,21 @@ class GammodMod_NoteSkin extends Module
 
 		value = default_value[0];
 		state = PlayState;
+	}
+
+	override public function onSongStart()
+	{
+		// Your code that loads whatever thing you need depending on the current "value".
+		trace('Current value: ' + value);
+		switch (value)
+		{
+			case 'Vanilla':
+				// Code if "value" is 'Vanilla'.
+			case 'HD':
+				// Yup.
+			case 'Circles':
+				// You name it.
+		}
 	}
 }
 ```
