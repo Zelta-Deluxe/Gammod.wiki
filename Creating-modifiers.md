@@ -49,7 +49,7 @@ The definition of the modifier's possible values and its starting value. Also us
 A modifier with `type` `Switch` does not have the same default value as `List`, so this is what you should put inside `default_value` in each case:
 * * `Switch`: A `Bool` value, either `true` or `false`.
 * * `List`: An `Array` of `String`, including all the possible options the modifier has, the **first** one being the starting (default) one.
-* * `IntRange`: An `Array` of `Int`, its **first** value being the starting (default) one, its **second** one being the increment/decrement with each step, the **third** one being the minimum value and the **last** one being the maximum value.
+* * `IntRange` (CURRENTLY BUGGED): An `Array` of `Int`, its **first** value being the starting (default) one, its **second** one being the increment/decrement with each step, the **third** one being the minimum value and the **last** one being the maximum value.
 * * `FloatRange`: An `Array` of `Float`, its **first** value being the starting (default) one, its **second** one being the increment/decrement with each step, the **third** one being the minimum value and the **last** one being the maximum value.
 
 ·
