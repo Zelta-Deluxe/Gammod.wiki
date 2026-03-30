@@ -63,6 +63,7 @@ These should all be changed only while in the constructor of the modifier (in `n
 * `description` | The `String` that defines which is the description displayed in the bottom section of the menu.
 * `banned_platforms` | An `Array` that should only have up to two `GammodPlatform`. Defines which platforms the modifier will not appear at, (see `GammodPlatform` below).
 * `banned_songs` | An `Array` of `Strings` which represent IDs for songs the modifier will automatically disable when entering them. This list can and is encouraged to be expanded by other mods in runtime for better compat.
+* `multiplier` | Contains data about the mulitplier this modifier gives. Since this variable needs very different values depending on the modifier's type, there's more details in the `Multiplier` section down below.
 
 ## The `value` property
 For your modifier to work differently depending on the value the player has set for it, you must use the `value` property along `if` or `switch` statements to define different behaviours. Like in this bit from the **Perfect Only** modifier:
@@ -99,6 +100,33 @@ Here are some methods included in the `GammodModifier` class that you can use to
 * `isMobile()` | Returns `true` if the build we're at is a mobile one, (bit pointless since `0.8.4`, we now have `#if #end` statements).
 * `playstate()` | Shortcut for the current instance of `PlayState`, since modifiers usually take action in this state.
 * `pause()` | Shortcut for the current instance of `PauseSubState`, (actually just returns the current substate, which might not be pause sometimes).
+
+## Multiplier
+The `multiplier` property of a modifier varies a lot depending on the modifier type. Here are the different ways you need to define `multiplier` depending on the type:
+
+* For `GammodModType.SWITCH`:
+```haxe
+multiplier = null; //Unranked modifier
+// or
+multiplier = 0.0; //Mult will apply if value != default_value
+```
+
+* For `GammodModType.LIST(['value1', 'value2', 'value3'])`:
+```haxe
+multiplier = [0.0, null, null]; //Index matches with the values in the type definition, null entries are unranked
+// or
+multiplier = [0.0, 0.5, 1.0]; //Mult applies depending on the selected index
+```
+
+* For `GammodModType.INTRANGE(0, 100, 5)` and `GammodModType.FLOATRANGE(0.0, 5.0, 0.5)`:
+```haxe
+multiplier = {
+	fromValue: false, // If true, other values will be ignored and the added multiplier will be generated directly from the value.
+	addition: 0.1, // The value we'll work with for the mult (read more), put null here to unrank the modifier
+	reversable: true, // If true, values below default will invert the added multiplier. (value: 0.5 (default: 1, step_value: 0.1); addition: 1; mult => -5)
+	perStep: true // If true, multiplier will be `addition` times the amount of steps away from the value. If not, `addition` will just be added if the value is not default.
+};
+```
 
 ## GammodMorpheme
 Morphemes are annonymous structures that Gammod uses to define prefixes and suffixes. Perfect to better explain what your modifier does, like showing **percentages** or **multipliers** ("**%**" or "**x**").
