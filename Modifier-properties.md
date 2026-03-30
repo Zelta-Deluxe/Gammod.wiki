@@ -57,13 +57,13 @@ Now, you could leave `default_value` alone, but you can also add the field `pre_
 These should all be changed only while in the constructor of the modifier (in `new()`).
 
 * `display_name` | The `String` that will show up as title for the modifier. Gets reduced into its initials automatically when you deselect the modifier.
-* `prefix` | A `GammodMorpheme` that defines what will be appended before the value in the menu, purely visual, (see `GammodMorpheme` below).
-* `suffix` | A `GammodMorpheme` that defines what will be appended after the value in the menu, purely visual, (see `GammodMorpheme` below).
+* `prefix` | A `GammodMorpheme` that defines what will be appended before the value in the menu, purely visual, (see [GammodMorpheme](https://github.com/Zelta-Deluxe/Gammod/wiki/Modifier-properties#gammodmorpheme) below).
+* `suffix` | A `GammodMorpheme` that defines what will be appended after the value in the menu, purely visual, (see [GammodMorpheme](https://github.com/Zelta-Deluxe/Gammod/wiki/Modifier-properties#gammodmorpheme) below).
 * `colors` | An `Array` that defines the colors used for this modifier. Currently only the first value from the array is used, which defines the color of the title.
 * `description` | The `String` that defines which is the description displayed in the bottom section of the menu.
-* `banned_platforms` | An `Array` that should only have up to two `GammodPlatform`. Defines which platforms the modifier will not appear at, (see `GammodPlatform` below).
+* `banned_platforms` | An `Array` that should only have up to two `GammodPlatform`. Defines which platforms the modifier will not appear at, (see [GammodPlatform](https://github.com/Zelta-Deluxe/Gammod/wiki/Modifier-properties#gammodplatform) below).
 * `banned_songs` | An `Array` of `Strings` which represent IDs for songs the modifier will automatically disable when entering them. This list can and is encouraged to be expanded by other mods in runtime for better compat.
-* `multiplier` | Contains data about the mulitplier this modifier gives. Since this variable needs very different values depending on the modifier's type, there's more details in the `Multiplier` section down below.
+* `multiplier` | Contains data about the mulitplier this modifier gives. Since this variable needs very different values depending on the modifier's type, there's more details in the [Multiplier](https://github.com/Zelta-Deluxe/Gammod/wiki/Modifier-properties#multiplier) section down below.
 
 ## The `value` property
 For your modifier to work differently depending on the value the player has set for it, you must use the `value` property along `if` or `switch` statements to define different behaviours. Like in this bit from the **Perfect Only** modifier:
@@ -144,7 +144,7 @@ class PercentageModifier extends GammodModifier
 		description = "Hehe taxes";
 		prefix = {shape:'%', at_default:false};
 		suffix = {shape:'%', at_default:true};
-	}
+	} //If value == 30, it would look show up like this: %30%
 ...
 }
 ```
