@@ -4,3 +4,6 @@
 ***
 
 I'll try to keep this wiki as updated as I can! The mod is currently in a really early stage, so I'm sure this will change a lot.
+
+CURRENTLY BEING REWRITTEN TO BE UP TO DATE WITH V1.0 HIGHSCORES DESTINATION
+THANKS FOR YOUR PATIENCE
