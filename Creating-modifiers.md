@@ -1,3 +1,5 @@
+This page will teach you step to step how to setup the simplest of the modifiers and clarify some stuff that might create confusion when you're making a modifier.
+
 ## Setting up your mod/addon
 **Gammod** is made for mods to add their own modifiers without having to touch **Gammod**'s code. Let's say **Gammod** acts as some sort of API.
 
