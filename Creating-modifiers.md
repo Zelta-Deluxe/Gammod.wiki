@@ -66,7 +66,7 @@ Right now the `colors` value is an array, but you don't need to define various c
 The `multiplier` variable is at `0.0` so it adds 0 mult. to the total. Previously we didin't define it so it was at `null`, which marks the modifier as unranked, thus not saving your scores. Consider making it unranked on purpose though, in case your modifier is too cheaty.
 
 ## Icons
-Your modifiers need icons. They're automatically chosen by **Gammod** following the `moduleId` of your modifiers. Put them in `{yourmod}/images/ui/ngammodMenu/icons/`, and name them with the `moduleId` you gave your modifiers in your scripts. For example, **Gammod** has a modifier with its `moduleId` being `GammodGhostTapping`, so the file needs to be called `GammodGhostTapping.png`.
+Your modifiers need icons. They're automatically chosen by **Gammod** following the `moduleId` of your modifiers. Put them in `{yourmod}/images/ui/gammodMenu/icons/`, and name them with the `moduleId` you gave your modifiers in your scripts. For example, **Gammod** has a modifier with its `moduleId` being `GammodGhostTapping`, so the file needs to be called `GammodGhostTapping.png`.
 
 ## Now what?
 Now you got yourself a beautiful interactable modifier! Remember, it is a `Module`, so you can use all the callbacks you would normally use. It also has a `value` property, which you can use to make the modifier actually do the stuff you want depending on its value.
