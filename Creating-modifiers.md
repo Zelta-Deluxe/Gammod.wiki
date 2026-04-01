@@ -101,7 +101,7 @@ Here, I use the `onNoteGhostMiss()` function from the `Module` class to detect w
 
 Then I check if the modifier is at its default value or not, using the `isDefault()` function (which is built in `GammodModifier`). If it is, it means the modifier is off, so ghost tapping shouldn't be activated. If we are not in the default value, it means we activated it, and we can proceed to cancel the ghost miss!
 
-Maybe you're confused because I didin't use `value`, but note that this can be written like this too:
+Maybe you're confused because I didin't use `value`, but note that the previous code can be written like this too:
 
 
 ```haxe
