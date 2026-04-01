@@ -128,6 +128,6 @@ class GammodGhostTapping extends GammodModifier
 }
 ```
 
-Value adquires different values depending on the modifier type. I also recommend you to check out the code of the already existing modifiers in **Gammod** and the code in `GammodModifier.hxc` (which contains explanations for each of the variables and methods too); maybe you learn easier that way!
+`value` adquires different values depending on the modifier type. I also recommend you to check out the code of the already existing modifiers in **Gammod** and the code in `GammodModifier.hxc` (which contains explanations for each of the variables and methods too); maybe you learn easier that way!
 
 In the next section we'll talk a bit more in-depth about the different properties that build a modifier up and can be tweaked around to your liking!
