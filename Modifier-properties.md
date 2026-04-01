@@ -129,7 +129,7 @@ multiplier = {
 ```
 
 ## GammodMorpheme
-Morphemes are annonymous structures that Gammod uses to define prefixes and suffixes. Perfect to better explain what your modifier does, like showing **percentages** or **multipliers** ("**%**" or "**x**").
+Morphemes are annonymous structures that **Gammod** uses to define prefixes and suffixes. Perfect to better explain what your modifier does, like showing **percentages** or **multipliers** ("**%**" or "**x**").
 
 This is how you write one (no import needed):
 
