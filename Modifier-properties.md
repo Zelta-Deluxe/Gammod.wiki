@@ -1,5 +1,19 @@
 This page will teach you very in-depth about the different properties and methods that build a modifier so you can make any type of modifier and juice every utility given to the max.
 
+## GammodModifier (the main class)
+```haxe
+class YourCoolModifier extends GammodModifier
+{
+	public function new()
+	{
+		super(moduleId, type, defaults);
+	}
+}
+```
+* `moduleId` | A `String` that will be used as the Modifier's ID and the Module ID too (since, remember, `GammodModifier`s are `Module`s).
+* `type` | A `GammodModType` (see below) that will define the type of the modifier.
+* `defaults` | An annonymous structure that needs at least to contain a `default_value` field and can have an optional `pre_default` field. Better explained below in this page.
+
 ## GammodModType (modifier types)
 You pass the type of the modifier as the second parameter in the `super()` function.
 
