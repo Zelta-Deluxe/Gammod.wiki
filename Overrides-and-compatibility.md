@@ -9,3 +9,14 @@ Both **Health Gain** and **Health Drain** contain a variable called `pulseColor`
 
 ## Playback rate
 **Playback Rate** is a vanilla thing made accessible by **Gammod**. Most mods don't have it in mind when using time values, but **they should**, (specially if they want a good compatibility with this mod). My advice is to **divide any time based value** like durations or animation speeds by `PlayState.instance.playbackRate` (specially in the game camera, HUD is fine). For example, I had to adapt some chart events like **Focus Camera** or **Zoom Camera** to have their duration modified by `playbackRate` so they're timed with the song, (and it is still missing to make event-rich songs like **2hot** sync correctly).
+
+## Registering note kinds
+**Gammod**'s Auto Play modifier avoids note kinds from a list of bad notes any mod can add their note kinds to.
+Call this line after your custom note kind registers to add it to **Gammod**'s list:
+```haxe
+if (ModuleHandler.getModule('Gammod') != null) ModuleHandler.getModule('Gammod').addBadNote('yourNoteKindID');
+```
+Alternatively, you can also do this one:
+```haxe
+if (ModuleHandler.getModule('Gammod') != null) ModuleHandler.getModule('Gammod').badNotes.push('yourNoteKindID');
+```
